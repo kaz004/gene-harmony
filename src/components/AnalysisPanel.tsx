@@ -38,13 +38,8 @@ export function AnalysisPanel() {
 
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-warn" />
-            Demo — sample data
-          </div>
           <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Start Your{" "}
-            <span style={{ color: "hsl(var(--primary))" }}>PGx Analysis</span>
+            Try a sample report
           </h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
             This demo shows what a pharmacogenomic report looks like. Pick medications and attach any
@@ -76,7 +71,7 @@ export function AnalysisPanel() {
 
             {/* Gene variant legend */}
             <div className="pgx-card rounded-2xl p-5">
-              <h4 className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-4">Risk Classification</h4>
+              <h4 className="text-xs text-muted-foreground mb-4">What the labels mean</h4>
               <div className="space-y-3">
                 {[
                   { status: "safe", label: "Safe — Standard Therapy", desc: "No dose adjustment required", dotClass: "bg-safe" },

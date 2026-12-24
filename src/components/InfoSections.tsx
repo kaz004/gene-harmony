@@ -5,45 +5,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const HOW_IT_WORKS = [
-  {
-    step: "01",
-    title: "Upload VCF File",
-    desc: "Submit your Variant Call Format (VCF) file containing single nucleotide polymorphisms (SNPs) identified from whole-genome or targeted sequencing.",
-    icon: "🧬",
-    color: "primary",
-  },
-  {
-    step: "02",
-    title: "Enter Medications",
-    desc: "Input the drugs you're prescribed or planning to take. Our system supports 200+ medications across cardiovascular, oncology, psychiatry, and pain management.",
-    icon: "💊",
-    color: "primary",
-  },
-  {
-    step: "03",
-    title: "Variant Analysis",
-    desc: "PGxInsight maps your genetic variants to pharmacogenes (CYP2D6, CYP2C19, VKORC1, SLCO1B1, etc.) and determines your metabolizer phenotype.",
-    icon: "⚡",
-    color: "primary",
-  },
-  {
-    step: "04",
-    title: "Clinical Recommendations",
-    desc: "Evidence-based prescribing guidance using CPIC, DPWG, and FDA PGx labeling. Color-coded risk stratification for every drug-gene pair.",
-    icon: "📋",
-    color: "primary",
-  },
+  { step: "1", title: "Attach a VCF file", desc: "A VCF file lists the places where a genome differs from the reference. In this demo it stays in your browser and is not read." },
+  { step: "2", title: "Add medications", desc: "Pick from 25 medications that have known interactions with genes." },
+  { step: "3", title: "Match gene to drug", desc: "A real tool would work out how well each gene does its job. Here the gene results are fixed samples." },
+  { step: "4", title: "Read the report", desc: "Each drug is marked safe, adjust or avoid, with the gene behind it and the CPIC evidence level." },
 ];
 
 const GENES = [
-  { name: "CYP2D6", drugs: 25, role: "Opioids, Antidepressants, Beta-blockers" },
-  { name: "CYP2C19", drugs: 18, role: "PPIs, Antiplatelets, SSRIs" },
-  { name: "CYP2C9", drugs: 15, role: "NSAIDs, Anticoagulants, Antiepileptics" },
-  { name: "VKORC1", drugs: 3, role: "Vitamin K antagonists" },
-  { name: "SLCO1B1", drugs: 8, role: "Statins, Anticancer agents" },
-  { name: "DPYD", drugs: 4, role: "Fluoropyrimidines (5-FU, Capecitabine)" },
-  { name: "TPMT", drugs: 5, role: "Thiopurines (6-MP, Azathioprine)" },
-  { name: "HLA-B", drugs: 6, role: "Abacavir, Carbamazepine, Allopurinol" },
+  { name: "CYP2D6", role: "Opioids, Antidepressants, Beta-blockers" },
+  { name: "CYP2C19", role: "PPIs, Antiplatelets, SSRIs" },
+  { name: "CYP2C9", role: "NSAIDs, Anticoagulants, Antiepileptics" },
+  { name: "VKORC1", role: "Vitamin K antagonists" },
+  { name: "SLCO1B1", role: "Statins, Anticancer agents" },
+  { name: "DPYD", role: "Fluoropyrimidines (5-FU, Capecitabine)" },
+  { name: "TPMT", role: "Thiopurines (6-MP, Azathioprine)" },
+  { name: "HLA-B", role: "Abacavir, Carbamazepine, Allopurinol" },
 ];
 
 export function InfoSections() {
@@ -97,15 +73,11 @@ export function InfoSections() {
         <div className="absolute inset-0 hex-bg opacity-40 pointer-events-none" />
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono uppercase tracking-widest mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              Workflow
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-              How <span style={{ color: "hsl(var(--primary))" }}>PGxInsight</span> Works
+            <h2 className="text-4xl lg:text-5xl font-semibold mb-4">
+              How the demo works
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              From raw genomic data to precision prescribing in seconds. Powered by evidence-based pharmacogenomic databases.
+              The steps follow a real report. The results are samples.
             </p>
           </div>
 
@@ -117,8 +89,7 @@ export function InfoSections() {
                   <div className="hidden lg:block absolute top-10 -right-3 w-6 border-t border-dashed border-primary/30 z-10" />
                 )}
 
-                <div className="text-4xl mb-4">{step.icon}</div>
-                <div className="text-xs font-mono text-primary mb-2 tracking-widest">{step.step}</div>
+                <div className="text-2xl text-primary mb-3">{step.step}</div>
                 <h3 className="text-foreground font-semibold mb-3">{step.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
 
@@ -136,15 +107,11 @@ export function InfoSections() {
         }} />
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono uppercase tracking-widest mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              Pharmacogenes
-            </div>
-            <h2 className="text-4xl font-bold mb-4">
-              Key <span style={{ color: "hsl(var(--primary))" }}>Gene Targets</span>
+            <h2 className="text-4xl font-semibold mb-4">
+              Genes that matter most
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto text-sm">
-              PGxInsight analyzes clinically actionable pharmacogenes with the strongest evidence for drug response prediction.
+              Eight genes with well-studied effects on common drugs
             </p>
           </div>
 
@@ -156,9 +123,6 @@ export function InfoSections() {
               >
                 <div className="flex items-start justify-between mb-3">
                   <span className="text-primary font-bold font-mono text-lg">{gene.name}</span>
-                  <span className="text-xs bg-primary/10 text-primary font-mono px-2 py-0.5 rounded-full">
-                    {gene.drugs} drugs
-                  </span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">{gene.role}</p>
               </div>
@@ -172,31 +136,15 @@ export function InfoSections() {
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono uppercase tracking-widest mb-6">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                About PGx
-              </div>
-              <h2 className="text-4xl font-bold mb-6">
-                Precision Medicine<br />
-                <span style={{ color: "hsl(var(--primary))" }}>at the Genomic Level</span>
+              <h2 className="text-4xl font-semibold mb-6">
+                What pharmacogenomics is
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Pharmacogenomics (PGx) studies how genes affect a person's response to drugs. This relatively new field combines pharmacology (the science of drugs) and genomics (the study of genes and their functions).
               </p>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                With PGxInsight, clinicians and patients can predict how an individual will respond to medications based on their unique genetic makeup — reducing adverse drug reactions and improving therapeutic outcomes.
+                Knowing how a person's genes affect a drug can help a clinician choose the drug and the dose. That needs an accredited test and a professional to read it, not this demo.
               </p>
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  { label: "Adverse Drug Reactions\npreventable via PGx", value: "~30%" },
-                  { label: "Patients carry an\nactionable PGx variant", value: "9/10" },
-                ].map((stat) => (
-                  <div key={stat.label} className="pgx-card rounded-xl p-4">
-                    <div className="stat-number text-3xl mb-1">{stat.value}</div>
-                    <div className="text-xs text-muted-foreground leading-tight whitespace-pre-line">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
             </div>
             <div className="space-y-3">
               {[

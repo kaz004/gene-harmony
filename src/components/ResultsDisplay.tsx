@@ -28,12 +28,12 @@ const SAMPLE_RESULTS: DrugResult[] = [
   {
     drug: "WARFARIN",
     gene: "CYP2C9/VKORC1",
-    phenotype: "Intermediate Metabolizer + Low Sensitivity",
+    phenotype: "Intermediate Metabolizer + High Sensitivity",
     status: "warn",
     recommendation: "REDUCE DOSE by 25–50%",
     dose: "Initiate at 1.5–3mg/day",
     evidence: "CPIC Level A",
-    detail: "CYP2C9 *1/*3 combined with VKORC1 -1639 G>A variant indicates slower warfarin clearance and increased anticoagulant sensitivity. Increased bleeding risk. Begin with 30–50% of standard dose and titrate based on INR."
+    detail: "CYP2C9 *1/*3 combined with VKORC1 -1639 G>A variant indicates slower warfarin clearance and increased anticoagulant sensitivity. Increased bleeding risk. Start at the lower dose shown and adjust by INR."
   },
   {
     drug: "SIMVASTATIN",
