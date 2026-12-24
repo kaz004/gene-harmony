@@ -12,7 +12,9 @@ interface DrugResult {
   detail: string;
 }
 
-const MOCK_RESULTS: DrugResult[] = [
+// Worked examples taken from published CPIC guidance. The phenotypes are illustrative:
+// nothing here is computed from an uploaded file, and no real genotype is ever read.
+const SAMPLE_RESULTS: DrugResult[] = [
   {
     drug: "CODEINE",
     gene: "CYP2D6",
@@ -108,7 +110,7 @@ export function ResultsDisplay({ drugs, hasFile }: ResultsDisplayProps) {
   const resultsRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const filteredResults = MOCK_RESULTS.filter((r) => drugs.includes(r.drug));
+  const filteredResults = SAMPLE_RESULTS.filter((r) => drugs.includes(r.drug));
   const canAnalyze = drugs.length > 0 && hasFile;
 
   const runAnalysis = () => {
@@ -150,6 +152,7 @@ export function ResultsDisplay({ drugs, hasFile }: ResultsDisplayProps) {
 
   const exportJSON = () => {
     const data = filteredResults.map((r) => ({
+      note: "Sample data from a demo interface. Not a clinical result.",
       drug: r.drug,
       gene: r.gene,
       phenotype: r.phenotype,
@@ -162,7 +165,7 @@ export function ResultsDisplay({ drugs, hasFile }: ResultsDisplayProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "pgx_results.json";
+    a.download = "pgx_sample_report.json";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -187,8 +190,8 @@ export function ResultsDisplay({ drugs, hasFile }: ResultsDisplayProps) {
           <span className="text-primary text-sm font-mono font-bold">03</span>
         </div>
         <div>
-          <h3 className="text-foreground font-semibold text-sm">PGx Risk Assessment</h3>
-          <p className="text-muted-foreground text-xs font-mono">CPIC evidence-based guidelines</p>
+          <h3 className="text-foreground font-semibold text-sm">PGx Risk Assessment (sample)</h3>
+          <p className="text-muted-foreground text-xs font-mono">Example data, not your genome</p>
         </div>
       </div>
 
@@ -205,14 +208,14 @@ export function ResultsDisplay({ drugs, hasFile }: ResultsDisplayProps) {
         {analyzing ? (
           <>
             <div className="w-4 h-4 border-2 border-current/30 border-t-current rounded-full animate-spin" />
-            <span className="font-mono text-xs">Analyzing genome variants...</span>
+            <span className="font-mono text-xs">Preparing sample report...</span>
           </>
         ) : (
           <>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2" />
             </svg>
-            {canAnalyze ? "Run PGx Analysis" : drugs.length === 0 ? "Add medications first" : "Upload VCF file first"}
+            {canAnalyze ? "Show sample report" : drugs.length === 0 ? "Add medications first" : "Upload VCF file first"}
           </>
         )}
       </button>
@@ -220,7 +223,7 @@ export function ResultsDisplay({ drugs, hasFile }: ResultsDisplayProps) {
       {/* Analyzing progress */}
       {analyzing && (
         <div className="pgx-card rounded-xl p-4 space-y-3">
-          {["Loading variant data", "Querying CYP450 database", "Applying CPIC guidelines", "Generating recommendations"].map((step, i) => (
+          {["Loading sample phenotypes", "Matching CPIC guidance", "Preparing example report"].map((step, i) => (
             <div key={step} className="flex items-center gap-3">
               <div
                 className="w-4 h-4 border border-primary/30 border-t-primary rounded-full animate-spin flex-shrink-0"
@@ -368,7 +371,7 @@ export function ResultsDisplay({ drugs, hasFile }: ResultsDisplayProps) {
 
       {showResults && filteredResults.length === 0 && (
         <div className="pgx-card rounded-xl p-6 text-center">
-          <p className="text-muted-foreground text-sm font-mono">No PGx data available for selected medications.</p>
+          <p className="text-muted-foreground text-sm font-mono">This demo has no example for those medications. Try codeine, warfarin or clopidogrel.</p>
         </div>
       )}
     </div>
