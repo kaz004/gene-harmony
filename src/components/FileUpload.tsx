@@ -71,7 +71,7 @@ export function FileUpload({ onFileAccepted }: FileUploadProps) {
       duration: 0.3,
     });
 
-    // Simulate processing
+    // Nothing is parsed: the demo only acknowledges the file so the sample report can be shown.
     setTimeout(() => {
       setUploading(false);
       onFileAccepted(f);
