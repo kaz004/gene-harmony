@@ -113,7 +113,7 @@ export function FileUpload({ onFileAccepted }: FileUploadProps) {
           <span className="text-primary text-sm font-mono font-bold">01</span>
         </div>
         <div>
-          <h3 className="text-foreground font-semibold text-sm">Upload Genomic Data</h3>
+          <h3 className="text-foreground font-semibold text-sm">Attach a VCF file</h3>
           <p className="text-muted-foreground text-xs font-mono">VCF format · max 5MB</p>
         </div>
       </div>
@@ -180,7 +180,7 @@ export function FileUpload({ onFileAccepted }: FileUploadProps) {
                 <div>
                   <p className="text-safe-glow font-medium text-sm">{file.name}</p>
                   <p className="text-muted-foreground text-xs font-mono mt-1">
-                    {(file.size / 1024).toFixed(1)} KB · VCF parsed successfully
+                    {(file.size / 1024).toFixed(1)} KB · Attached, not read
                   </p>
                 </div>
                 <button

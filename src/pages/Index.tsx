@@ -66,7 +66,7 @@ const Index = () => {
             <div className="flex items-center gap-4 text-xs text-muted-foreground font-mono">
               <a href="https://cpicpgx.org" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">CPIC</a>
               <a href="https://pharmgkb.org" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">PharmGKB</a>
-              <span>© 2025</span>
+              <a href="https://github.com/kaz004" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">Kavyansh Singh</a>
             </div>
           </div>
         </div>

@@ -1,5 +1,7 @@
 # PGx Insight
 
+![PGx Insight home page with a DNA model and sample results](docs/screenshot.jpg)
+
 A demo interface for pharmacogenomic (PGx) reports: pick medications, attach a VCF file, and see
 what a drug-gene interaction report looks like.
 
