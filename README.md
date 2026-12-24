@@ -29,7 +29,7 @@ Requires Node.js 20.19+.
 
 ## Built with
 
-React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui, three.js, GSAP and Lenis.
+React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, three.js, GSAP and Lenis.
 
 ## Licence
 
