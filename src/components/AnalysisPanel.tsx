@@ -39,15 +39,17 @@ export function AnalysisPanel() {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-primary animate-glow-pulse" />
-            Live Analysis Engine
+            <span className="w-2 h-2 rounded-full bg-warn" />
+            Demo — sample data
           </div>
           <h2 className="text-4xl lg:text-5xl font-bold mb-4">
             Start Your{" "}
             <span style={{ color: "hsl(var(--primary))" }}>PGx Analysis</span>
           </h2>
           <p className="text-muted-foreground max-w-lg mx-auto">
-            Upload your genomic VCF file and specify your medications to receive personalized drug-gene interaction reports.
+            This demo shows what a pharmacogenomic report looks like. Pick medications and attach any
+            <code className="mx-1">.vcf</code> file to see worked examples drawn from published CPIC guidance.
+            Your file stays in the browser and is never read, uploaded or analysed.
           </p>
         </div>
 
@@ -62,7 +64,7 @@ export function AnalysisPanel() {
                   <div className="w-3 h-3 rounded-full bg-warn/70" />
                   <div className="w-3 h-3 rounded-full bg-safe/70" />
                 </div>
-                <span className="text-muted-foreground text-xs font-mono">pgx-analysis-engine.vcf</span>
+                <span className="text-muted-foreground text-xs font-mono">sample-report.vcf</span>
               </div>
 
               <div className="space-y-8">
@@ -104,7 +106,7 @@ export function AnalysisPanel() {
               <span className="text-muted-foreground text-xs font-mono">pgx-results-output.json</span>
               <div className="ml-auto flex items-center gap-1.5">
                 <div className="w-1.5 h-1.5 rounded-full bg-primary animate-glow-pulse" />
-                <span className="text-primary text-xs font-mono">CPIC v4.2</span>
+                <span className="text-muted-foreground text-xs font-mono">Sample data</span>
               </div>
             </div>
 
@@ -112,8 +114,8 @@ export function AnalysisPanel() {
 
             {/* Status bar */}
             <div className="mt-6 pt-4 border-t border-border/50 flex items-center justify-between text-xs font-mono text-muted-foreground">
-              <span>Genome Build: GRCh38</span>
-              <span>Db: PharmGKB 2024.12</span>
+              <span>Example phenotypes</span>
+              <span>Source: CPIC guidelines</span>
             </div>
           </div>
         </div>
